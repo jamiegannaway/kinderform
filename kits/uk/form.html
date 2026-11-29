@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-xg3tkaEt4cSxpBjFrpJ9wcnguDBgh+cx4SICb7bJ18Q='; style-src 'sha256-2nlkYU6qSZ6m0HNZyzd4TOYr/tFVL7C01X6NQ91ZuEw='; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<title>Kinderform · United Kingdom · Offline example</title><style>:root{color-scheme:light;font-family:Arial,Helvetica,sans-serif;color:#1d302b;background:#fafbf9;line-height:1.5}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0}header,main,footer{max-width:48rem;margin:auto;padding:1.3rem clamp(1.15rem,4vw,2.5rem)}
+header{display:flex;align-items:baseline;gap:1rem;border-bottom:2px solid #164a40}header strong{font-size:1.65rem;letter-spacing:-.06em}header span,.progress,.hint,footer,small{color:#465d54}
+main{min-height:65vh}h1,h2{font-size:clamp(1.8rem,5vw,2.65rem);line-height:1.13;letter-spacing:-.035em;margin:.5rem 0 1rem}p{max-width:65ch}button,input{font:inherit}.notice{background:#ecf1e9;border-left:4px solid #467459;padding:.7rem 1rem;margin-bottom:1.9rem}.notice p{margin:.2rem 0}
+.section-label,.progress{font-size:.9rem;font-weight:bold}.section-label{margin-bottom:.25rem}.hint{margin:.25rem 0 .85rem}.choice{display:flex;align-items:flex-start;gap:.7rem;padding:.65rem .7rem;border:1px solid #83958d;border-radius:4px;margin:.45rem 0;width:100%;background:#fff;cursor:pointer}.choice:has(input:checked){border-color:#215347;box-shadow:inset 0 0 0 1px #215347}.choice input{flex:none;accent-color:#205b4c;margin:.26rem 0 0;width:1.1rem;height:1.1rem}.choice small{display:block;margin-top:.2rem}
+fieldset{border:0;padding:0;margin:0;min-width:0}input:not([type=radio]):not([type=checkbox]){display:block;width:min(100%,27rem);padding:.65rem;border:1px solid #617a6d;border-radius:3px;background:#fff;color:#172c24;margin:.3rem 0 .9rem}button{background:#205646;color:white;border:2px solid #205646;font-weight:600;border-radius:4px;padding:.6rem .95rem;cursor:pointer;margin:.6rem .25rem .2rem 0}button.secondary,.edit{color:#205646;background:transparent}.edit{font-size:.85rem;padding:.2rem .45rem;margin:0}.error{color:#982a22;font-weight:700}button:disabled{opacity:.6;cursor:default}:focus-visible,h1:focus,h2:focus{outline:3px solid #d0910a;outline-offset:3px}
+dl{margin:1rem 0}dl>div{border-bottom:1px solid #c8d5ce;padding:.65rem 0;display:grid;grid-template-columns:1fr auto;column-gap:1rem}dt{font-weight:bold}dd{margin:.1rem 0;overflow-wrap:anywhere}dl button{grid-row:1/3;grid-column:2;align-self:center}summary{cursor:pointer;font-weight:bold}pre{overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;background:#edf2ee;padding:1rem;border-radius:4px;font-size:.94rem}
+footer{border-top:1px solid #bccac1;font-size:.82rem}.sr,.skip:not(:focus){position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.skip:focus{background:#fff;padding:.7rem;color:inherit}
+</style></head>
+<body><a class="skip" href="#main">Skip to the example</a><header><strong>Kinderform</strong><span>United Kingdom</span></header>
+<main id="main"><aside class="notice"><strong>Offline example</strong><p>Use made-up details. Your answers stay on this page. You can choose to download a JSON file at the end, and no enquiry is sent.</p></aside>
+<noscript><p>Enable JavaScript to try this offline example.</p></noscript>
+<section id="intro"><h1 tabindex="-1">Ask about fostering or adoption</h1><p>Try the questions and review your answers. This example cannot contact a service.</p><button id="start" type="button" disabled>Start now</button></section>
+<p id="progress" hidden class="progress"></p><div id="questions"><section hidden id="page-name" aria-labelledby="title-name">
+<p class="section-label">About you</p>
+<h2 id="title-name" tabindex="-1">What is your name?</h2>
+<label for="full_name">Full name</label>
+<p class="error" id="error-full_name" hidden></p>
+<input type="text" id="full_name" name="full_name" inputmode="text" autocomplete="off" aria-describedby="error-full_name">
+<label for="preferred_name">What should we call you? (optional)</label>
+<p class="hint" id="hint-preferred_name">For example, a shortened name or a name you prefer.</p>
+<p class="error" id="error-preferred_name" hidden></p>
+<input type="text" id="preferred_name" name="preferred_name" inputmode="text" autocomplete="off" aria-describedby="hint-preferred_name error-preferred_name">
+</section>
+<section hidden id="page-interest" aria-labelledby="title-interest">
+<p class="section-label">About you</p>
+<h2 id="title-interest" tabindex="-1">What would you like to find out about?</h2>
+<fieldset aria-describedby="error-interest"><legend class="sr">What would you like to find out about?</legend>
+<p class="error" id="error-interest" hidden></p>
+<label class="choice"><input type="radio" name="interest" value="fostering" id="interest-0" aria-describedby="error-interest"><span>Fostering
+</span></label>
+<label class="choice"><input type="radio" name="interest" value="adoption" id="interest-1" aria-describedby="error-interest"><span>Adoption
+</span></label>
+<label class="choice"><input type="radio" name="interest" value="not_sure" id="interest-2" aria-describedby="error-interest interest-2-hint"><span>I&#x27;m not sure yet
+<small id="interest-2-hint">That&#x27;s fine. We can talk you through both, and other ways to help.</small>
+</span></label>
+</fieldset>
+</section>
+<section hidden id="page-knows_child" aria-labelledby="title-knows_child">
+<p class="section-label">About you</p>
+<h2 id="title-knows_child" tabindex="-1">Are you asking about a child you already know?</h2>
+<fieldset aria-describedby="hint-knows_child error-knows_child"><legend class="sr">Are you asking about a child you already know?</legend>
+<p class="hint" id="hint-knows_child">For example, a grandchild, niece, nephew or a friend&#x27;s child. This is called kinship care. A different team helps with it. Do not tell us anything about the child here.</p>
+<p class="error" id="error-knows_child" hidden></p>
+<label class="choice"><input type="radio" name="knows_child" value="true" id="knows_child-0" aria-describedby="hint-knows_child error-knows_child"><span>Yes
+</span></label>
+<label class="choice"><input type="radio" name="knows_child" value="false" id="knows_child-1" aria-describedby="hint-knows_child error-knows_child"><span>No
+</span></label>
+</fieldset>
+</section>
+<section hidden id="page-contact_method" aria-labelledby="title-contact_method">
+<p class="section-label">How to reach you</p>
+<h2 id="title-contact_method" tabindex="-1">How would you like us to contact you?</h2>
+<fieldset aria-describedby="error-contact_method"><legend class="sr">How would you like us to contact you?</legend>
+<p class="error" id="error-contact_method" hidden></p>
+<label class="choice"><input type="radio" name="contact_method" value="email" id="contact_method-0" aria-describedby="error-contact_method"><span>Email
+</span></label>
+<label class="choice"><input type="radio" name="contact_method" value="phone_call" id="contact_method-1" aria-describedby="error-contact_method"><span>Phone call
+</span></label>
+<label class="choice"><input type="radio" name="contact_method" value="text_message" id="contact_method-2" aria-describedby="error-contact_method"><span>Text message
+</span></label>
+</fieldset>
+</section>
+<section hidden id="page-email" aria-labelledby="title-email">
+<p class="section-label">How to reach you</p>
+<h2 id="title-email" tabindex="-1">What is your email address?</h2>
+<label for="email" class="sr">What is your email address?</label>
+<p class="hint" id="hint-email">We&#x27;ll only use this to reply to you.</p>
+<p class="error" id="error-email" hidden></p>
+<input type="email" id="email" name="email" inputmode="email" autocomplete="off" aria-describedby="hint-email error-email">
+</section>
+<section hidden id="page-phone" aria-labelledby="title-phone">
+<p class="section-label">How to reach you</p>
+<h2 id="title-phone" tabindex="-1">What is your phone number?</h2>
+<label for="phone" class="sr">What is your phone number?</label>
+<p class="hint" id="hint-phone">For example, 07700 900 982.</p>
+<p class="error" id="error-phone" hidden></p>
+<input type="tel" id="phone" name="phone" inputmode="tel" autocomplete="off" aria-describedby="hint-phone error-phone">
+</section>
+<section hidden id="page-best_times" aria-labelledby="title-best_times">
+<p class="section-label">How to reach you</p>
+<h2 id="title-best_times" tabindex="-1">When is a good time to call? (optional)</h2>
+<fieldset aria-describedby="hint-best_times error-best_times"><legend class="sr">When is a good time to call? (optional)</legend>
+<p class="hint" id="hint-best_times">Select all that apply. We&#x27;ll try to call at these times.</p>
+<p class="error" id="error-best_times" hidden></p>
+<label class="choice"><input type="checkbox" name="best_times" value="weekday_morning" id="best_times-0" aria-describedby="hint-best_times error-best_times"><span>Weekday mornings
+</span></label>
+<label class="choice"><input type="checkbox" name="best_times" value="weekday_afternoon" id="best_times-1" aria-describedby="hint-best_times error-best_times"><span>Weekday afternoons
+</span></label>
+<label class="choice"><input type="checkbox" name="best_times" value="weekday_evening" id="best_times-2" aria-describedby="hint-best_times error-best_times"><span>Weekday evenings
+</span></label>
+<label class="choice"><input type="checkbox" name="best_times" value="saturday" id="best_times-3" aria-describedby="hint-best_times error-best_times"><span>Saturdays
+</span></label>
+</fieldset>
+</section>
+<section hidden id="page-postcode" aria-labelledby="title-postcode">
+<p class="section-label">How to reach you</p>
+<h2 id="title-postcode" tabindex="-1">What is the first part of your postcode? (optional)</h2>
+<label for="postcode_area" class="sr">What is the first part of your postcode? (optional)</label>
+<p class="hint" id="hint-postcode_area">For example, SW1A or ZZ99. We only need the first part to find your local team. We will not ask for your address.</p>
+<p class="error" id="error-postcode_area" hidden></p>
+<input type="text" id="postcode_area" name="postcode_area" inputmode="text" autocomplete="off" aria-describedby="hint-postcode_area error-postcode_area">
+</section>
+<section hidden id="page-topics" aria-labelledby="title-topics">
+<p class="section-label">What you&#x27;d like to talk about</p>
+<h2 id="title-topics" tabindex="-1">What would you like to talk about? (optional)</h2>
+<fieldset aria-describedby="hint-topics error-topics"><legend class="sr">What would you like to talk about? (optional)</legend>
+<p class="hint" id="hint-topics">Select all that apply. You can also tell us when we talk. Do not share personal details here.</p>
+<p class="error" id="error-topics" hidden></p>
+<label class="choice"><input type="checkbox" name="topics" value="eligibility" id="topics-0" aria-describedby="hint-topics error-topics"><span>Whether I can foster or adopt
+</span></label>
+<label class="choice"><input type="checkbox" name="topics" value="what_it_involves" id="topics-1" aria-describedby="hint-topics error-topics"><span>What it involves day to day
+</span></label>
+<label class="choice"><input type="checkbox" name="topics" value="money_and_support" id="topics-2" aria-describedby="hint-topics error-topics"><span>Money and support
+</span></label>
+<label class="choice"><input type="checkbox" name="topics" value="process_and_timescales" id="topics-3" aria-describedby="hint-topics error-topics"><span>The steps and how long they take
+</span></label>
+<label class="choice"><input type="checkbox" name="topics" value="types_of_care" id="topics-4" aria-describedby="hint-topics error-topics"><span>Different types of care
+</span></label>
+<label class="choice"><input type="checkbox" name="topics" value="something_else" id="topics-5" aria-describedby="hint-topics error-topics"><span>Something else
+</span></label>
+</fieldset>
+</section>
+<section hidden id="page-heard_from" aria-labelledby="title-heard_from">
+<p class="section-label">What you&#x27;d like to talk about</p>
+<h2 id="title-heard_from" tabindex="-1">How did you hear about us? (optional)</h2>
+<fieldset aria-describedby="error-heard_from"><legend class="sr">How did you hear about us? (optional)</legend>
+<p class="error" id="error-heard_from" hidden></p>
+<label class="choice"><input type="radio" name="heard_from" value="friend_or_family" id="heard_from-0" aria-describedby="error-heard_from"><span>A friend or family member
+</span></label>
+<label class="choice"><input type="radio" name="heard_from" value="social_media" id="heard_from-1" aria-describedby="error-heard_from"><span>Social media
+</span></label>
+<label class="choice"><input type="radio" name="heard_from" value="search" id="heard_from-2" aria-describedby="error-heard_from"><span>An internet search
+</span></label>
+<label class="choice"><input type="radio" name="heard_from" value="event" id="heard_from-3" aria-describedby="error-heard_from"><span>An event
+</span></label>
+<label class="choice"><input type="radio" name="heard_from" value="advert" id="heard_from-4" aria-describedby="error-heard_from"><span>An advert
+</span></label>
+<label class="choice"><input type="radio" name="heard_from" value="council_or_agency_website" id="heard_from-5" aria-describedby="error-heard_from"><span>A council website
+</span></label>
+<label class="choice"><input type="radio" name="heard_from" value="other" id="heard_from-6" aria-describedby="error-heard_from"><span>Somewhere else
+</span></label>
+</fieldset>
+</section>
+<section hidden id="page-updates" aria-labelledby="title-updates">
+<p class="section-label">What you&#x27;d like to talk about</p>
+<h2 id="title-updates" tabindex="-1">Would you like updates and invitations to events? (optional)</h2>
+<p class="hint" id="hint-updates_opt_in">We&#x27;ll only send these if you tick the box. You can stop them at any time.</p>
+<p class="error" id="error-updates_opt_in" hidden></p>
+<label class="choice"><input type="checkbox" id="updates_opt_in" name="updates_opt_in" aria-describedby="hint-updates_opt_in error-updates_opt_in"><span>Yes, send me updates and event invitations</span></label>
+</section></div>
+<nav id="actions" aria-label="Question navigation" hidden><button type="button" id="next">Continue</button> <button type="button" id="back" class="secondary">Back</button></nav>
+<section id="review" hidden><h2 tabindex="-1">Review your example enquiry</h2><dl id="summary"></dl><button type="button" id="finish">Preview the record</button></section>
+<section id="done" hidden><h2 tabindex="-1">Your example enquiry record</h2><p>The browser checked the fields in this form. Use the validation instructions in the kit to check the JSON against the full submission schema.</p><pre id="record" tabindex="0" aria-label="Example submission JSON"></pre>
+<button type="button" id="download">Download example JSON</button> <button type="button" class="secondary" id="restart">Start again</button></section>
+</main><footer>Questions adapted from the Kinderform enquiry submission standard. Wording and schema licensed under CC BY 4.0. Standalone code licensed under MIT.</footer>
+<script>"use strict";
+(() => {
+  const {variant, pages, schema, labels} = {"variant":"uk","pages":[{"id":"name","when":{},"fields":[{"field":"full_name","label":"Full name","choices":{},"transform":null,"errors":{"required":"Enter your full name","maxLength":"Full name must be 100 characters or fewer","pattern":"Enter your full name"}},{"field":"preferred_name","label":"What should we call you? (optional)","choices":{},"transform":null,"errors":{"maxLength":"The name we should call you must be 50 characters or fewer"}}]},{"id":"interest","when":{},"fields":[{"field":"interest","label":"What would you like to find out about?","choices":{"fostering":"Fostering","adoption":"Adoption","not_sure":"I'm not sure yet"},"transform":null,"errors":{"required":"Select what you would like to find out about"}}]},{"id":"knows_child","when":{},"fields":[{"field":"knows_child","label":"Are you asking about a child you already know?","choices":{"true":"Yes","false":"No"},"transform":null,"errors":{"required":"Select yes if you are asking about a child you already know"}}]},{"id":"contact_method","when":{},"fields":[{"field":"contact_method","label":"How would you like us to contact you?","choices":{"email":"Email","phone_call":"Phone call","text_message":"Text message"},"transform":null,"errors":{"required":"Select how you would like us to contact you"}}]},{"id":"email","when":{"contact_method":["email"]},"fields":[{"field":"email","label":"What is your email address?","choices":{},"transform":null,"errors":{"required":"Enter your email address","pattern":"Enter an email address in the correct format, like name@example.org"}}]},{"id":"phone","when":{"contact_method":["phone_call","text_message"]},"fields":[{"field":"phone","label":"What is your phone number?","choices":{},"transform":null,"errors":{"required":"Enter your phone number","pattern":"Enter a phone number in the correct format, like 07700 900 982"}}]},{"id":"best_times","when":{"contact_method":["phone_call"]},"fields":[{"field":"best_times","label":"When is a good time to call? (optional)","choices":{"weekday_morning":"Weekday mornings","weekday_afternoon":"Weekday afternoons","weekday_evening":"Weekday evenings","saturday":"Saturdays"},"transform":null,"errors":{}}]},{"id":"postcode","when":{},"fields":[{"field":"postcode_area","label":"What is the first part of your postcode? (optional)","choices":{},"transform":"postcode_area","errors":{"pattern":"Enter only the first part of your postcode, like SW1A"}}]},{"id":"topics","when":{},"fields":[{"field":"topics","label":"What would you like to talk about? (optional)","choices":{"eligibility":"Whether I can foster or adopt","what_it_involves":"What it involves day to day","money_and_support":"Money and support","process_and_timescales":"The steps and how long they take","types_of_care":"Different types of care","something_else":"Something else"},"transform":null,"errors":{}}]},{"id":"heard_from","when":{},"fields":[{"field":"heard_from","label":"How did you hear about us? (optional)","choices":{"friend_or_family":"A friend or family member","social_media":"Social media","search":"An internet search","event":"An event","advert":"An advert","council_or_agency_website":"A council website","other":"Somewhere else"},"transform":null,"errors":{}}]},{"id":"updates","when":{},"fields":[{"field":"updates_opt_in","label":"Would you like updates and invitations to events? (optional)","choices":{},"transform":null,"errors":{}}]}],"schema":{"$schema":"https://json-schema.org/draft/2020-12/schema","$id":"https://www.kinderform.org/schema/enquiry-submission/0.1.json","title":"Enquiry submission","description":"What a person tells a fostering or adoption service when they first get in touch. It holds only what the service needs to reply. Nothing about health, the household, the home, money, work, convictions, ethnicity, religion, sexuality, gender identity, date of birth or full address. Fields it does not define are rejected.","type":"object","additionalProperties":false,"required":["full_name","interest","knows_child","contact_method"],"properties":{"full_name":{"type":"string","minLength":1,"pattern":"\\S","maxLength":100,"description":"One field, so the reply can be personal."},"preferred_name":{"type":"string","maxLength":50,"description":"What the person would like to be called."},"interest":{"type":"string","enum":["fostering","adoption","not_sure"],"description":"'not_sure' is a real answer: the service talks through both."},"knows_child":{"type":"boolean","description":"True routes the enquiry to the kinship team. Nothing about the child is recorded."},"contact_method":{"type":"string","enum":["email","phone_call","text_message"]},"email":{"type":"string","maxLength":254,"pattern":"^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$"},"phone":{"type":"string","description":"7 to 15 digits, with an optional leading plus and spaces, brackets or hyphens. Formatting alone is not a phone number; this check does not prove reachability.","pattern":"^(?=(?:[^0-9]*[0-9]){7,15}[^0-9]*$)\\+?[0-9() \\-]{7,30}$"},"best_times":{"type":"array","uniqueItems":true,"items":{"enum":["weekday_morning","weekday_afternoon","weekday_evening","saturday"]},"description":"Only asked when the person chose a phone call. Evening and Saturday are always offered."},"postcode_area":{"type":"string","pattern":"^[A-Z]{1,2}[0-9][0-9A-Z]?$","description":"UK only. The outward part of the postcode, enough to find the local team."},"zip_prefix":{"type":"string","pattern":"^[0-9]{3}$","description":"US only. The first three digits of the ZIP code, enough to find the local agency."},"postal_code_fsa":{"type":"string","pattern":"^[ABCEGHJ-NPRSTVXY][0-9][ABCEGHJ-NPRSTV-Z]$","description":"Canada only. The first three characters of the postal code (the forward sortation area), enough to find the local agency."},"au_postcode":{"type":"string","pattern":"^[0-9]{4}$","description":"Australia only. The four-digit postcode, which covers a suburb or town, enough to find the local agency."},"de_postcode":{"type":"string","pattern":"^[0-9]{5}$","description":"Germany only. The five-digit postcode (Postleitzahl). Where a person lives decides which youth welfare office (Jugendamt) handles their enquiry."},"fr_postcode":{"type":"string","pattern":"^(?:0[1-9]|[1-8][0-9]|9[0-8])[0-9]{3}$","description":"France only. The five-digit postcode (code postal). Its first digits give the d\u00e9partement, whose council handles fostering and adoption."},"es_postcode":{"type":"string","pattern":"^(?:0[1-9]|[1-4][0-9]|5[0-2])[0-9]{3}$","description":"Spain only. The five-digit postcode (c\u00f3digo postal). Its first two digits give the province, which shows the autonomous community that handles foster care and adoption."},"eircode_routing_key":{"type":"string","pattern":"^(?:[AC-FHKNPRTV-Y][0-9]{2}|D6W)$","description":"Ireland only. The first three characters of the Eircode (the routing key), enough to find the local Tusla area. The full Eircode identifies one address, so it is not asked for."},"nl_postcode":{"type":"string","pattern":"^[1-9][0-9]{3}$","description":"Netherlands only. The four digits of the postcode, without the two letters that narrow it to a street. Enough to find the foster care provider for the area."},"nz_postcode":{"type":"string","pattern":"^[0-9]{4}$","description":"New Zealand only. The four-digit postcode, enough to find the nearest Oranga Tamariki site or care partner."},"no_postcode":{"type":"string","pattern":"^[0-9]{4}$","description":"Norway only. The four-digit postcode (postnummer), enough to find the municipality or the Bufetat office that recruits foster homes there."},"dk_postcode":{"type":"string","pattern":"^[1-9][0-9]{3}$","description":"Denmark only. The four-digit postcode, enough to find the municipality (kommune) that recruits foster families there."},"se_postcode_area":{"type":"string","pattern":"^[1-9][0-9]{2}$","description":"Sweden only. The first three digits of the five-digit postcode (postnummer), enough to find the municipality (kommun). The full postcode narrows to a few streets, so it is not asked for."},"fi_postcode_area":{"type":"string","pattern":"^[0-9]{3}$","description":"Finland only. The first three digits of the five-digit postcode (postinumero), enough to find the wellbeing services county. The full postcode narrows to a small area, so it is not asked for."},"contact_language":{"type":"string","enum":["english","french"],"description":"Canada only. The official language the person would like the reply in."},"topics":{"type":"array","uniqueItems":true,"items":{"enum":["eligibility","what_it_involves","money_and_support","process_and_timescales","types_of_care","something_else"]},"description":"Coded, never free text, so nobody shares sensitive details by accident."},"heard_from":{"type":"string","enum":["friend_or_family","social_media","search","event","advert","council_or_agency_website","other"]},"updates_opt_in":{"type":"boolean","default":false,"description":"Opt-in only. Never pre-ticked."}},"allOf":[{"if":{"properties":{"contact_method":{"const":"email"}},"required":["contact_method"]},"then":{"required":["email"],"properties":{"phone":false,"best_times":false}}},{"if":{"properties":{"contact_method":{"enum":["phone_call","text_message"]}},"required":["contact_method"]},"then":{"required":["phone"],"properties":{"email":false}}},{"if":{"properties":{"contact_method":{"const":"text_message"}},"required":["contact_method"]},"then":{"properties":{"best_times":false}}},{"$comment":"At most one location field: each belongs to one country.","not":{"anyOf":[{"required":["postcode_area","zip_prefix"]},{"required":["postcode_area","postal_code_fsa"]},{"required":["postcode_area","au_postcode"]},{"required":["postcode_area","de_postcode"]},{"required":["postcode_area","fr_postcode"]},{"required":["postcode_area","es_postcode"]},{"required":["postcode_area","eircode_routing_key"]},{"required":["postcode_area","nl_postcode"]},{"required":["postcode_area","nz_postcode"]},{"required":["postcode_area","no_postcode"]},{"required":["postcode_area","dk_postcode"]},{"required":["postcode_area","se_postcode_area"]},{"required":["postcode_area","fi_postcode_area"]},{"required":["zip_prefix","postal_code_fsa"]},{"required":["zip_prefix","au_postcode"]},{"required":["zip_prefix","de_postcode"]},{"required":["zip_prefix","fr_postcode"]},{"required":["zip_prefix","es_postcode"]},{"required":["zip_prefix","eircode_routing_key"]},{"required":["zip_prefix","nl_postcode"]},{"required":["zip_prefix","nz_postcode"]},{"required":["zip_prefix","no_postcode"]},{"required":["zip_prefix","dk_postcode"]},{"required":["zip_prefix","se_postcode_area"]},{"required":["zip_prefix","fi_postcode_area"]},{"required":["postal_code_fsa","au_postcode"]},{"required":["postal_code_fsa","de_postcode"]},{"required":["postal_code_fsa","fr_postcode"]},{"required":["postal_code_fsa","es_postcode"]},{"required":["postal_code_fsa","eircode_routing_key"]},{"required":["postal_code_fsa","nl_postcode"]},{"required":["postal_code_fsa","nz_postcode"]},{"required":["postal_code_fsa","no_postcode"]},{"required":["postal_code_fsa","dk_postcode"]},{"required":["postal_code_fsa","se_postcode_area"]},{"required":["postal_code_fsa","fi_postcode_area"]},{"required":["au_postcode","de_postcode"]},{"required":["au_postcode","fr_postcode"]},{"required":["au_postcode","es_postcode"]},{"required":["au_postcode","eircode_routing_key"]},{"required":["au_postcode","nl_postcode"]},{"required":["au_postcode","nz_postcode"]},{"required":["au_postcode","no_postcode"]},{"required":["au_postcode","dk_postcode"]},{"required":["au_postcode","se_postcode_area"]},{"required":["au_postcode","fi_postcode_area"]},{"required":["de_postcode","fr_postcode"]},{"required":["de_postcode","es_postcode"]},{"required":["de_postcode","eircode_routing_key"]},{"required":["de_postcode","nl_postcode"]},{"required":["de_postcode","nz_postcode"]},{"required":["de_postcode","no_postcode"]},{"required":["de_postcode","dk_postcode"]},{"required":["de_postcode","se_postcode_area"]},{"required":["de_postcode","fi_postcode_area"]},{"required":["fr_postcode","es_postcode"]},{"required":["fr_postcode","eircode_routing_key"]},{"required":["fr_postcode","nl_postcode"]},{"required":["fr_postcode","nz_postcode"]},{"required":["fr_postcode","no_postcode"]},{"required":["fr_postcode","dk_postcode"]},{"required":["fr_postcode","se_postcode_area"]},{"required":["fr_postcode","fi_postcode_area"]},{"required":["es_postcode","eircode_routing_key"]},{"required":["es_postcode","nl_postcode"]},{"required":["es_postcode","nz_postcode"]},{"required":["es_postcode","no_postcode"]},{"required":["es_postcode","dk_postcode"]},{"required":["es_postcode","se_postcode_area"]},{"required":["es_postcode","fi_postcode_area"]},{"required":["eircode_routing_key","nl_postcode"]},{"required":["eircode_routing_key","nz_postcode"]},{"required":["eircode_routing_key","no_postcode"]},{"required":["eircode_routing_key","dk_postcode"]},{"required":["eircode_routing_key","se_postcode_area"]},{"required":["eircode_routing_key","fi_postcode_area"]},{"required":["nl_postcode","nz_postcode"]},{"required":["nl_postcode","no_postcode"]},{"required":["nl_postcode","dk_postcode"]},{"required":["nl_postcode","se_postcode_area"]},{"required":["nl_postcode","fi_postcode_area"]},{"required":["nz_postcode","no_postcode"]},{"required":["nz_postcode","dk_postcode"]},{"required":["nz_postcode","se_postcode_area"]},{"required":["nz_postcode","fi_postcode_area"]},{"required":["no_postcode","dk_postcode"]},{"required":["no_postcode","se_postcode_area"]},{"required":["no_postcode","fi_postcode_area"]},{"required":["dk_postcode","se_postcode_area"]},{"required":["dk_postcode","fi_postcode_area"]},{"required":["se_postcode_area","fi_postcode_area"]}]}}]},"labels":{"skip":"Skip to the example","demo":"Offline example","notice":"Use made-up details. Your answers stay on this page. You can choose to download a JSON file at the end, and no enquiry is sent.","intro":"Try the questions and review your answers. This example cannot contact a service.","enable":"Enable JavaScript to try this offline example.","review":"Review your example enquiry","preview":"Preview the record","done":"Your example enquiry record","details":"The browser checked the fields in this form. Use the validation instructions in the kit to check the JSON against the full submission schema.","export":"Download example JSON","navigation":"Question navigation","json":"Example submission JSON","skipped":"Skipped","issue":"Check this answer.","source":"Questions adapted from the Kinderform enquiry submission standard. Wording and schema licensed under CC BY 4.0. Standalone code licensed under MIT.","question":"Question","of":"of","back":"Back","continue":"Continue","error_title":"There is a problem","error_prefix":"Error:","change":"Change"}};
+  const byId = (id) => document.getElementById(id);
+  const controls = (field) => [...document.querySelectorAll(`input[name="${field}"]`)];
+  let active = null;
+  let changing = false;
+
+  function answer(field) {
+    const inputs = controls(field);
+    const input = inputs[0];
+    if (field === "updates_opt_in") return input.checked || input.dataset.changed ? input.checked : undefined;
+    if (input.type === "checkbox") {
+      const selected = inputs.filter((item) => item.checked).map((item) => item.value);
+      return selected.length ? selected : undefined;
+    }
+    if (input.type === "radio") {
+      const value = inputs.find((item) => item.checked)?.value;
+      return value === undefined ? undefined : field === "knows_child" ? value === "true" : value;
+    }
+    return input.value.trim() || undefined;
+  }
+  function shown() {
+    return pages.filter((page) => Object.entries(page.when).every(([key, values]) => values.includes(answer(key))));
+  }
+  function payload() {
+    const record = {};
+    for (const page of shown()) {
+      for (const {field} of page.fields) {
+        const value = answer(field);
+        if (value !== undefined) record[field] = value;
+      }
+    }
+    return record;
+  }
+  function clearScreens() {
+    for (const id of ["intro", "actions", "progress", "review", "done"]) byId(id).hidden = true;
+    for (const page of pages) byId("page-" + page.id).hidden = true;
+    for (const item of document.querySelectorAll(".error")) item.hidden = true;
+    for (const input of document.querySelectorAll("[aria-invalid]")) input.removeAttribute("aria-invalid");
+  }
+  function show(page) {
+    clearScreens();
+    active = page;
+    byId("page-" + page.id).hidden = false;
+    byId("actions").hidden = byId("progress").hidden = false;
+    byId("progress").textContent = `${labels.question} ${shown().indexOf(page) + 1} ${labels.of} ${shown().length}`;
+    byId("next").textContent = changing ? labels.review : labels.continue;
+    byId("title-" + page.id).focus();
+  }
+  // Apply the same location transformations as the website before building a record.
+  function normalizeLocation(field) {
+    const input = byId(field);
+    const value = input.value.trim();
+    if (field === "postcode_area") {
+      const upper = value.toUpperCase().replace(/\s+/g, " ");
+      if (upper.includes(" ")) input.value = upper.split(" ")[0];
+      else input.value = /^[A-Z]{1,2}[0-9][0-9A-Z]?[0-9][A-Z]{2}$/.test(upper) ? upper.slice(0, -3) : upper;
+    } else if (field === "zip_prefix") {
+      input.value = value.replace(/\D/g, "").slice(0, 3);
+    } else if (field === "postal_code_fsa") {
+      const upper = value.toUpperCase().replace(/\s/g, "");
+      input.value = upper.length === 6 ? upper.slice(0, 3) : upper;
+    } else if (field === "eircode_routing_key") {
+      const upper = value.toUpperCase().replace(/\s/g, "");
+      input.value = upper.length === 7 ? upper.slice(0, 3) : upper;
+    } else if (field === "nl_postcode") {
+      const upper = value.toUpperCase().replace(/\s/g, "");
+      input.value = /^[0-9]{4}[A-Z]{2}$/.test(upper) ? upper.slice(0, 4) : upper;
+    } else if (field === "se_postcode_area" || field === "fi_postcode_area") {
+      const digits = value.replace(/^[A-Za-z]{1,2}-/, "").replace(/\s+/g, "");
+      input.value = /^[0-9]{5}$/.test(digits) ? digits.slice(0, 3) : digits;
+    } else {
+      input.value = value.replace(/^[A-Za-z]{1,2}-/, "").replace(/\s+/g, "");
+      if (field === "au_postcode") input.value = value.replace(/\s+/g, "");
+    }
+  }
+  const locationFields = pages.flatMap((p) => p.fields.filter((f) => f.transform).map((f) => f.field));
+  // Only offer fields and options in this variant. The complete schema also covers
+  // data from other sources, which the kit's Python validator can check.
+  function problems() {
+    const record = payload();
+    const errors = new Map();
+    const required = new Set(schema.required);
+    for (const rule of schema.allOf || []) {
+      if (!rule.if || !rule.then?.required) continue;
+      const applies = Object.entries(rule.if.properties).every(([key, condition]) =>
+        condition.enum ? condition.enum.includes(record[key]) : record[key] === condition.const);
+      if (applies) for (const key of rule.then.required) required.add(key);
+    }
+    for (const key of required) if (!(key in record)) errors.set(key, "required");
+    for (const [key, value] of Object.entries(record)) {
+      const rules = schema.properties[key];
+      if (rules.type === "string") {
+        const length = [...value].length;
+        if (length > rules.maxLength) errors.set(key, "maxLength");
+        else if (length < rules.minLength) errors.set(key, "minLength");
+        else if (rules.pattern && !new RegExp(rules.pattern, "u").test(value)) errors.set(key, "pattern");
+        else if (rules.enum && !rules.enum.includes(value)) errors.set(key, "enum");
+      } else if (rules.type === "array" && value.some((option) => !rules.items.enum.includes(option))) {
+        errors.set(key, "enum");
+      }
+    }
+    return errors;
+  }
+  function markErrors(page, errors) {
+    let first;
+    for (const item of page.fields) {
+      const el = byId("error-" + item.field);
+      const keyword = errors.get(item.field);
+      el.hidden = !keyword;
+      for (const control of controls(item.field)) {
+        if (keyword) control.setAttribute("aria-invalid", "true");
+        else control.removeAttribute("aria-invalid");
+      }
+      if (!keyword) continue;
+      el.textContent = item.errors[keyword] || labels.issue;
+      first ||= controls(item.field)[0];
+    }
+    if (first) first.focus();
+    return Boolean(first);
+  }
+  function displayAnswer(item) {
+    const value = answer(item.field);
+    const yesNo = pages.flatMap((p) => p.fields).find((f) => f.field === "knows_child").choices;
+    if (value === undefined) return item.field === "updates_opt_in" ? yesNo.false : labels.skipped;
+    if (Array.isArray(value)) return value.map((entry) => item.choices[entry]).join(", ");
+    if (item.field === "updates_opt_in") return yesNo[String(value)];
+    return item.choices[String(value)] || String(value);
+  }
+  function review() {
+    const errors = problems();
+    const invalid = shown().find((page) => page.fields.some((item) => errors.has(item.field)));
+    if (invalid) { show(invalid); markErrors(invalid, errors); return; }
+    clearScreens();
+    changing = false;
+    const summary = byId("summary");
+    summary.replaceChildren();
+    for (const page of shown()) {
+      for (const item of page.fields) {
+        const row = document.createElement("div");
+        const term = document.createElement("dt");
+        const description = document.createElement("dd");
+        const edit = document.createElement("button");
+        term.textContent = item.label;
+        description.textContent = displayAnswer(item);
+        edit.type = "button";
+        edit.className = "edit";
+        edit.textContent = labels.change;
+        edit.setAttribute("aria-label", labels.change + " · " + item.label);
+        edit.addEventListener("click", () => { changing = true; show(page); });
+        row.append(term, description, edit);
+        summary.append(row);
+      }
+    }
+    byId("review").hidden = false;
+    byId("review").querySelector("h2").focus();
+  }
+  function reset(focus) {
+    clearScreens();
+    changing = false;
+    active = null;
+    for (const item of document.querySelectorAll("input")) {
+      if (item.type === "radio" || item.type === "checkbox") item.checked = false;
+      else item.value = "";
+      delete item.dataset.changed;
+    }
+    byId("summary").replaceChildren();
+    byId("record").textContent = "";
+    byId("intro").hidden = false;
+    if (focus) byId("intro").querySelector("h1").focus();
+  }
+  byId("updates_opt_in").addEventListener("change", (event) => { event.target.dataset.changed = "true"; });
+  for (const field of locationFields) byId(field).addEventListener("blur", () => normalizeLocation(field));
+  byId("start").addEventListener("click", () => show(shown()[0]));
+  byId("next").addEventListener("click", () => {
+    for (const field of locationFields) normalizeLocation(field);
+    if (!active || markErrors(active, problems())) return;
+    const sequence = shown();
+    const next = sequence[sequence.indexOf(active) + 1];
+    if (changing || !next) review(); else show(next);
+  });
+  byId("back").addEventListener("click", () => {
+    const seq = shown();
+    const previous = seq[seq.indexOf(active) - 1];
+    if (previous) show(previous);
+    else { clearScreens(); byId("intro").hidden = false; byId("start").focus(); }
+  });
+  byId("questions").addEventListener("keydown", (event) => {
+    if (event.key === "Enter" && ["text", "email", "tel"].includes(event.target.type)) {
+      event.preventDefault(); byId("next").click();
+    }
+  });
+  byId("finish").addEventListener("click", () => {
+    const record = payload();
+    if (problems().size) { review(); return; }
+    clearScreens();
+    byId("record").textContent = JSON.stringify(record, null, 2);
+    byId("done").hidden = false;
+    byId("done").querySelector("h2").focus();
+  });
+  byId("download").addEventListener("click", () => {
+    if (byId("done").hidden || problems().size) return;
+    const json = JSON.stringify(payload(), null, 2) + "\n";
+    const url = URL.createObjectURL(new Blob([json], {type: "application/json"}));
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `kinderform-${variant}-example.json`;
+    document.body.append(link);
+    link.click();
+    link.remove();
+    // Give the browser time to accept the user-initiated download.
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+  byId("restart").addEventListener("click", () => reset(true));
+  reset(false);
+  byId("start").disabled = false;
+})();
+</script></body></html>
