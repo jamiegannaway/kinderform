@@ -12,7 +12,6 @@ Kinderform is a free, independent experiment by Jamie Gannaway. It helps fosteri
 | --- | --- |
 | [`kits/`](kits/) | Starter kits for the United Kingdom, the United States, Canada (English and French) and Australia. Each has the questions, the wording, an example form that works offline, a set-up guide and made-up test cases. |
 | [`docs/one-enquiry.md`](docs/one-enquiry.md) | One made-up enquiry, followed from the form to the first conversation. |
-| [`site/src/styles/`](site/src/styles/) | The source of three stylesheets the example forms use, kept open as their licence asks. |
 
 To use a kit, open its `START-HERE.html`. You can also [download a kit from the website](https://www.kinderform.org/build).
 
@@ -36,7 +35,6 @@ The website's code, the data behind the research and the working plans are priva
 
 - Code: [MIT](LICENSE)
 - Wording, guides and sample records: [CC BY 4.0](LICENSE-CONTENT.md)
-- Three stylesheets: [EUPL-1.2](LICENSE-EUPL-1.2.txt)
 - Other people's work the website uses: [third-party notices](THIRD_PARTY_NOTICES.md)
 
 Please follow the [code of conduct](CODE_OF_CONDUCT.md).
