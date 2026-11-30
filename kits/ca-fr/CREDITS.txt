@@ -1,0 +1,5 @@
+Kinderform contributors — v0.1.0-draft.6
+Wording, documentation, schema and sample data: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
+Code: MIT (LICENSE-code.txt). When reusing this pack, credit Kinderform and identify your changes.
+Source: https://github.com/jamiegannaway/kinderform/tree/v0.1.0-draft.6
+The portable form has independent styling. The setup guides are written in English.
